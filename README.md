@@ -1,176 +1,176 @@
 # NESCraft
 
-Bac à sable à la première personne pour la **NES**, dans l'esprit d'un Minecraft
-rudimentaire. Le monde est une grille de cases rendue en pseudo-3D par
-raycasting. On coupe des arbres, on creuse la mine, on fabrique des outils et on
-construit une cabane : murs, porte, toit, meubles, torches. Le monde est
-sauvegardé.
+*[Français](LISEZMOI.md)*
 
-- Cartouche **MMC3** (mapper 4, type TKROM), 256 Ko de PRG-ROM, CHR-ROM et 8 Ko
-  de PRG-RAM avec pile (sauvegarde).
-- Écrit entièrement en assembleur 6502 (ca65 / ld65).
-- Testé sur **Mesen 2** ; cible : NES NTSC réelle avec un Everdrive N8 Pro.
+A first-person sandbox for the **NES**, in the spirit of a rudimentary
+Minecraft. The world is a grid of cells rendered in pseudo-3D by raycasting.
+Chop trees, dig the mine, craft tools and build a cabin: walls, door, roof,
+furniture, torches. The world is saved.
 
-## Bande-annonce
+- **MMC3** cartridge (mapper 4, TKROM board), 256 KB PRG-ROM, CHR-ROM and 8 KB
+  of battery-backed PRG-RAM (save).
+- Written entirely in 6502 assembly (ca65 / ld65).
+- Tested on **Mesen 2**; target: a real NTSC NES with an Everdrive N8 Pro.
 
-[▶ Voir la bande-annonce (47 s)](nescraft_trailer.mp4)
+## Trailer
 
-## Jouer
+[▶ Watch the trailer (47 s)](nescraft_trailer_en.mp4)
 
-Téléchargez `nescraft.nes` dans la [dernière version](../../releases/latest).
+## Play
 
-- **Émulateur** : Mesen (recommandé), FCEUX, Nestopia, RetroArch… (mapper 4,
-  MMC3). La partie est sauvegardée automatiquement (fichier `.sav` de l'émulateur).
-- **Vraie NES** : avec une cartouche flash comme l'Everdrive N8 Pro.
+Download `nescraft.nes` from the [latest release](../../releases/latest).
+The game starts in English; pick **LANGUAGE** in the title screen menu to switch
+to French (the choice is saved).
+
+- **Emulator**: Mesen (recommended), FCEUX, Nestopia, RetroArch… (mapper 4,
+  MMC3). The game is saved automatically (the emulator's `.sav` file).
+- **Real NES**: with a flash cartridge such as the Everdrive N8 Pro.
 
 ---
 
-## Contrôles
+## Controls
 
-### En jeu
+### In game
 
-![Guide des commandes — manette NES](docs/controls.jpeg)
+![Controls guide — NES controller](docs/controls_en.jpeg)
 
-| Bouton | Action |
+| Button | Action |
 |---|---|
-| **Croix ▲ / ▼** | Avancer, reculer |
-| **Croix ◄ / ►** | Tourner |
-| **B maintenu + ◄ / ►** | Pas latéral (la pose est alors annulée) |
-| **A** | Un coup sur le bloc, l'ennemi ou le mouton visé avec l'outil choisi (la main sinon). La main sur une porte l'ouvre ou la ferme ; sur un établi, un coffre ou une fournaise, l'utilise ; sur un lit, propose de dormir jusqu'au matin ; sur la grotte ou l'échelle, on descend dans la mine ou on en remonte. Avec de la viande choisie : la mange (crue : un demi-cœur, cuite : 2 cœurs) |
-| **B** (au relâchement) | Pose l'objet choisi contre la face visée, ou devant soi si rien n'est visé. Une porte posée prolonge le bloc visé (panneau perpendiculaire à la face visée) |
-| **Select** | Entre dans le mode sélection ou en sort |
+| **D-pad ▲ / ▼** | Move forward, backward |
+| **D-pad ◄ / ►** | Turn |
+| **Hold B + ◄ / ►** | Strafe (placing is then cancelled) |
+| **A** | Strike the targeted block, enemy or sheep with the selected tool (bare hand otherwise). The hand on a door opens or closes it; on a workbench, chest or furnace, uses it; on a bed, offers to sleep until morning; on the cave or the ladder, goes down into the mine or back up. With meat selected: eats it (raw: half a heart, cooked: 2 hearts) |
+| **B** (on release) | Places the selected item against the targeted face, or in front of you if nothing is targeted. A placed door extends the targeted block (panel perpendicular to the targeted face) |
+| **Select** | Enters or leaves selection mode |
 | **Start** | Pause |
 
-### Mode sélection (Select)
+### Selection mode (Select)
 
-| Bouton | Action |
+| Button | Action |
 |---|---|
-| **◄ / ►** | Case précédente / suivante de l'inventaire (le joueur ne bouge pas) |
-| **A** ou **Select** | Confirme le choix : retour au jeu |
-| **B** | Petit menu sous l'inventaire : **FABRIQUER** (grille 2×2), **JETER** (la case entière disparaît, après confirmation NON / OUI), **ANNULER** |
+| **◄ / ►** | Previous / next inventory slot (the player doesn't move) |
+| **A** or **Select** | Confirms the choice: back to the game |
+| **B** | Small menu under the inventory: **CRAFT** (2×2 grid), **DROP** (the whole slot disappears, after a NO / YES confirmation), **CANCEL** |
 
-### Écrans du coffre, de la fabrication et de la fournaise
+### Chest, crafting and furnace screens
 
-| Bouton | Action |
+| Button | Action |
 |---|---|
-| **Croix** | Déplace le curseur |
-| **A** | Coffre : prend l'objet. Fabrication : pose une unité de la case courante de l'inventaire ; sur le résultat, fabrique. Fournaise : pose le minerai ou le combustible, prend les lingots |
-| **B** | Coffre : range la case courante. Fabrication : reprend une unité |
-| **A sur SORTIR** ou **Start** | Retour au jeu (la grille et la fournaise reviennent dans l'inventaire) |
-| **Select** | Mode sélection de l'inventaire (choisir l'objet à poser) ; **A** y confirme le choix, **B** propose de jeter la case (NON / OUI) |
+| **D-pad** | Moves the cursor |
+| **A** | Chest: takes the item. Crafting: puts one unit of the current inventory slot; on the result, crafts it. Furnace: puts the ore or the fuel, takes the ingots |
+| **B** | Chest: stores the current slot. Crafting: takes one unit back |
+| **A on EXIT** or **Start** | Back to the game (the grid and the furnace go back into the inventory) |
+| **Select** | Inventory selection mode (choose the item to place); **A** confirms the choice, **B** offers to drop the slot (NO / YES) |
 
-### Menu de pause (Start)
+### Pause menu (Start)
 
-**▲ / ▼** pour choisir, **A** pour valider, **Start** ou **B** pour reprendre.
+**▲ / ▼** to choose, **A** to confirm, **Start** or **B** to resume.
 
-- **REPRENDRE**
-- **RETOUR AU DEPART** : point de départ de l'île
-- **RECOMMENCER** : l'île redevient celle d'origine (avec confirmation)
-- **NOUVEAU MONDE** : une autre île au hasard (avec confirmation)
-- **MUSIQUE OUI / NON**
-- **ECRAN TITRE** : retour à l'écran titre (la partie est déjà sauvegardée)
+- **RESUME**
+- **BACK TO START**: the island's starting point
+- **RESET ISLAND**: the island goes back to its original state (with confirmation)
+- **NEW WORLD**: another random island (with confirmation)
+- **MUSIC YES / NO**
+- **TITLE SCREEN**: back to the title screen (the game is already saved)
 
-### Écran titre
+### Title screen
 
-**Start** (ou A) fait apparaître le choix de la partie (**▲ / ▼**, **A** pour
-valider, **B** pour revenir) : **CONTINUER** ou **EFFACER** (avec confirmation)
-s'il y a une sauvegarde, sinon **NOUVELLE PARTIE** ; puis **CREDITS**. Une
-seule sauvegarde : la PRG-RAM de 8 Ko du MMC3 n'en tient pas plus.
+**Start** (or A) shows the game choice (**▲ / ▼**, **A** to confirm, **B** to go
+back): **CONTINUE** or **ERASE** (with confirmation) if there is a save,
+otherwise **NEW GAME**; then **LANGUAGE** (A switches between English, the
+default, and French; the choice is saved) and **CREDITS**. Only one save: the
+MMC3's 8 KB PRG-RAM can't hold more.
 
-Un vieux code bien connu, entré avant Start, a son petit effet sur la nouvelle
-partie suivante…
+A well-known old code, entered before Start, has a little effect on the next
+new game…
 
-### Musiques et sons
+### Music and sounds
 
-Trois morceaux originaux : le jour (et l'écran titre), calme ; la nuit, le
-danger guette ; la mine, lugubre. Le morceau change à la tombée de la nuit et
-dans la mine.
+Three original tunes: day (and the title screen), calm; night, danger lurks;
+the mine, gloomy. The tune changes at nightfall and in the mine.
 
-Effets : coups et blocs cassés, épée, porte qui grince ou claque, bloc posé,
-fabrication (avec une petite fanfare la première fois qu'on fabrique un
-objet), feu de la fournaise, cris des bêtes proches (bêlements, grognements,
-glapissements) et leurs cris de mort, « tink » quand le coup ne fait rien (bloc
-incassable, outil trop faible). Avec un seul demi-cœur, il clignote et on
-entend battre son cœur.
+Effects: hits and broken blocks, sword, creaking or slamming door, placed
+block, crafting (with a little fanfare the first time an item is crafted),
+furnace fire, cries of nearby creatures (bleats, growls, yelps) and their death
+cries, a "tink" when a hit does nothing (unbreakable block, tool too weak).
+With a single half-heart left, it blinks and you hear your heartbeat.
 
 ---
 
-## Recettes
+## Recipes
 
-Les formes peuvent être placées n'importe où dans la grille, comme dans
-Minecraft. La grille **2×2** s'ouvre avec Select, B, FABRIQUER ; la grille **3×3**
-avec la main (A) sur un **établi**. Une recette de plus de 2 cases de large ou
-de haut demande l'établi.
+Shapes can be placed anywhere in the grid, as in Minecraft. The **2×2** grid
+opens with Select, B, CRAFT; the **3×3** grid with the hand (A) on a
+**workbench**. A recipe more than 2 cells wide or tall needs the workbench.
 
-Légende : `B` bois, `P` planches, `S` bâton, `R` pierre, `C` charbon, `F` lingot
-de fer, `L` laine, `·` case vide.
+Legend: `B` wood, `P` planks, `S` stick, `R` stone, `C` coal, `F` iron ingot,
+`L` wool, `·` empty cell.
 
-### Matériaux
+### Materials
 
-| Résultat | Forme | Grille |
+| Result | Shape | Grid |
 |---|---|---|
-| 4 planches | `B` | 2×2 |
-| 4 bâtons | `P`<br>`P` | 2×2 |
-| 4 briques | `R R`<br>`R R` | 2×2 |
+| 4 planks | `B` | 2×2 |
+| 4 sticks | `P`<br>`P` | 2×2 |
+| 4 bricks | `R R`<br>`R R` | 2×2 |
 | 4 torches | `C`<br>`S` | 2×2 |
 
-### Construction et meubles
+### Building and furniture
 
-| Résultat | Forme | Grille |
+| Result | Shape | Grid |
 |---|---|---|
-| Établi | `P P`<br>`P P` | 2×2 |
-| 6 toits | `P P P` | établi |
-| 3 portes | `P P`<br>`P P`<br>`P P` | établi |
-| Chaise | `S ·`<br>`P P`<br>`S S` (ou son reflet) | établi |
-| Coffre | `P P P`<br>`P · P`<br>`P P P` | établi |
-| Lit | `L L L`<br>`P P P` | établi |
-| Fournaise | `R R R`<br>`R · R`<br>`R R R` | établi |
+| Workbench | `P P`<br>`P P` | 2×2 |
+| 6 roofs | `P P P` | workbench |
+| 3 doors | `P P`<br>`P P`<br>`P P` | workbench |
+| Chair | `S ·`<br>`P P`<br>`S S` (or its mirror) | workbench |
+| Chest | `P P P`<br>`P · P`<br>`P P P` | workbench |
+| Bed | `L L L`<br>`P P P` | workbench |
+| Furnace | `R R R`<br>`R · R`<br>`R R R` | workbench |
 
-### Outils
+### Tools
 
-Bois (`P`), pierre (`R`) ou fer (`F`) pour la tête, toujours des bâtons pour le
-manche. Les haches acceptent aussi leur reflet.
+Wood (`P`), stone (`R`) or iron (`F`) for the head, always sticks for the
+handle. Axes also accept their mirror.
 
-| Résultat | Forme | Grille |
+| Result | Shape | Grid |
 |---|---|---|
-| Hache | `X X`<br>`X S`<br>`· S` | établi |
-| Pioche | `X X X`<br>`· S ·`<br>`· S ·` | établi |
-| Épée | `X`<br>`X`<br>`S` | établi |
+| Axe | `X X`<br>`X S`<br>`· S` | workbench |
+| Pickaxe | `X X X`<br>`· S ·`<br>`· S ·` | workbench |
+| Sword | `X`<br>`X`<br>`S` | workbench |
 
-`X` = `P` (bois), `R` (pierre) ou `F` (fer).
+`X` = `P` (wood), `R` (stone) or `F` (iron).
 
-Usure : bois 32 coups, pierre 64, fer 128. Il faut une pioche pour la pierre
-et la brique, une pioche de pierre pour le minerai de fer.
+Wear: wood 32 hits, stone 64, iron 128. You need a pickaxe for stone and
+brick, and a stone pickaxe for iron ore.
 
-### Fournaise
+### Furnace
 
-La main (A) sur une fournaise ouvre son écran : **minerai de fer** dans la case
-du minerai, **combustible** dans la sienne (charbon : 4 lingots, bois : 2,
-planches : 1). Un lingot de fer toutes les 4 s tant que l'écran est ouvert. La
-**viande crue** se met aussi dans la case du minerai : elle donne de la viande
-cuite au même rythme.
+The hand (A) on a furnace opens its screen: **iron ore** in the ore slot,
+**fuel** in its own slot (coal: 4 ingots, wood: 2, planks: 1). One iron ingot
+every 4 s while the screen is open. **Raw meat** also goes in the ore slot: it
+gives cooked meat at the same pace.
 
 ## Mine
 
-L'entrée de la mine (une grotte dans une butte de rochers) est cachée quelque
-part sur chaque île, loin de la zone de départ : il faut explorer pour la
-trouver. On y trouve du charbon et du minerai de fer.
+The mine entrance (a cave in a mound of rocks) is hidden somewhere on each
+island, far from the starting area: you have to explore to find it. It holds
+coal and iron ore.
 
-## Le dragon
+## The dragon
 
-Une **entrée dorée** est cachée sur chaque île, plus loin que la grotte. Elle
-mène à une salle mystérieuse : un bloc d'or (seule la pioche de fer en vient à
-bout) garde une porte de fer, derrière laquelle attend le dragon de l'île.
+A **golden gate** is hidden on each island, farther away than the cave. It
+leads to a mysterious room: a block of gold (only the iron pickaxe can break
+it) guards an iron door, behind which the island's dragon awaits.
 
-Le dragon, vert et or, marche dans son arène, crache des boules de feu (un
-cœur chacune) et mord de près. Seules les épées de **pierre** et de **fer** le
-blessent (le fer frappe plus fort). Blessé, il s'agite : plus rapide, plus de
-feu, puis il vire au rouge et or. Vaincu, il laisse un **diamant** : le prendre
-(A) termine l'aventure, avec le temps de jeu. Mourir dans l'arène ne coûte
-rien : on revient dans la salle avec tout son inventaire.
+The green and gold dragon walks around its arena, spits fireballs (one heart
+each) and bites up close. Only **stone** and **iron** swords hurt it (iron hits
+harder). Wounded, it gets restless: faster, more fire, then it turns red and
+gold. Defeated, it leaves a **diamond**: taking it (A) ends the adventure,
+showing your play time. Dying in the arena costs nothing: you come back to the
+room with your whole inventory.
 
-## Moutons
+## Sheep
 
-Vingt-deux moutons errent sur chaque île, le jour. La nuit, ils se cachent, sauf
-celui qu'on a déjà sous les yeux. Tués, ils donnent souvent de la **viande** et
-parfois de la **laine** (pour le lit), puis un autre réapparaît ailleurs.
+Twenty-two sheep roam each island by day. At night they hide, except the one
+you already have in sight. Killed, they often give **meat** and sometimes
+**wool** (for the bed), then another one appears elsewhere.
