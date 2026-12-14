@@ -39,7 +39,7 @@ to French (the choice is saved).
 | **D-pad ▲ / ▼** | Move forward, backward |
 | **D-pad ◄ / ►** | Turn |
 | **Hold B + ◄ / ►** | Strafe (placing is then cancelled) |
-| **A** | Strike the targeted block, enemy or sheep with the selected tool (bare hand otherwise). The hand on a door opens or closes it; on a workbench, chest or furnace, uses it; on a bed, offers to sleep until morning; on the cave or the ladder, goes down into the mine or back up. With meat selected: eats it (raw: half a heart, cooked: 2 hearts) |
+| **A** | Strike the targeted block, enemy or sheep with the selected tool (bare hand otherwise: it only breaks trees). The hand on a door opens or closes it; on a workbench, chest or furnace, uses it; on a bed, offers to sleep until morning; on the cave or the ladder, goes down into the mine or back up. With meat selected: eats it (raw: half a heart, cooked: 2 hearts) |
 | **B** (on release) | Places the selected item against the targeted face, or in front of you if nothing is targeted. A placed door extends the targeted block (panel perpendicular to the targeted face) |
 | **Select** | Enters or leaves selection mode |
 | **Start** | Pause |
@@ -79,7 +79,9 @@ to French (the choice is saved).
 back): **CONTINUE** or **ERASE** (with confirmation) if there is a save,
 otherwise **NEW GAME**; then **LANGUAGE** (A switches between English, the
 default, and French; the choice is saved) and **CREDITS**. Only one save: the
-MMC3's 8 KB PRG-RAM can't hold more.
+MMC3's 8 KB PRG-RAM can't hold more. It keeps about 1000 modified cells; past
+that, the farthest felled trees are forgotten (they grow back) to make room for
+new buildings.
 
 A well-known old code, entered before Start, has a little effect on the next
 new game…
@@ -91,7 +93,7 @@ the mine, gloomy. The tune changes at nightfall and in the mine.
 
 Effects: hits and broken blocks, sword, creaking or slamming door, placed
 block, crafting (with a little fanfare the first time an item is crafted),
-furnace fire, cries of nearby creatures (bleats, growls, yelps) and their death
+furnace fire, munching when you eat, cries of nearby creatures (bleats, growls, yelps) and their death
 cries, a "tink" when a hit does nothing (unbreakable block, tool too weak).
 With a single half-heart left, it blinks and you hear your heartbeat.
 
@@ -140,8 +142,9 @@ handle. Axes also accept their mirror.
 
 `X` = `P` (wood), `R` (stone) or `F` (iron).
 
-Wear: wood 32 hits, stone 64, iron 128. You need a pickaxe for stone and
-brick, and a stone pickaxe for iron ore.
+Wear: wood 32 hits, stone 64, iron 128; a tool stored in the chest comes back
+out as new. You need a pickaxe for stone and brick, and a stone pickaxe for
+iron ore.
 
 ### Furnace
 

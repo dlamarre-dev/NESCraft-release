@@ -40,7 +40,7 @@ l'écran titre pour passer au français (le choix est gardé).
 | **Croix ▲ / ▼** | Avancer, reculer |
 | **Croix ◄ / ►** | Tourner |
 | **B maintenu + ◄ / ►** | Pas latéral (la pose est alors annulée) |
-| **A** | Un coup sur le bloc, l'ennemi ou le mouton visé avec l'outil choisi (la main sinon). La main sur une porte l'ouvre ou la ferme ; sur un établi, un coffre ou une fournaise, l'utilise ; sur un lit, propose de dormir jusqu'au matin ; sur la grotte ou l'échelle, on descend dans la mine ou on en remonte. Avec de la viande choisie : la mange (crue : un demi-cœur, cuite : 2 cœurs) |
+| **A** | Un coup sur le bloc, l'ennemi ou le mouton visé avec l'outil choisi (la main sinon : elle ne casse que les arbres). La main sur une porte l'ouvre ou la ferme ; sur un établi, un coffre ou une fournaise, l'utilise ; sur un lit, propose de dormir jusqu'au matin ; sur la grotte ou l'échelle, on descend dans la mine ou on en remonte. Avec de la viande choisie : la mange (crue : un demi-cœur, cuite : 2 cœurs) |
 | **B** (au relâchement) | Pose l'objet choisi contre la face visée, ou devant soi si rien n'est visé. Une porte posée prolonge le bloc visé (panneau perpendiculaire à la face visée) |
 | **Select** | Entre dans le mode sélection ou en sort |
 | **Start** | Pause |
@@ -81,7 +81,9 @@ valider, **B** pour revenir) : **CONTINUER** ou **EFFACER** (avec confirmation)
 s'il y a une sauvegarde, sinon **NOUVELLE PARTIE** ; puis **LANGUE** (A passe
 de l'anglais, langue par défaut, au français et inversement ; le choix est
 gardé) et **CREDITS**. Une
-seule sauvegarde : la PRG-RAM de 8 Ko du MMC3 n'en tient pas plus.
+seule sauvegarde : la PRG-RAM de 8 Ko du MMC3 n'en tient pas plus. Elle garde
+environ 1000 cases modifiées ; au-delà, les arbres abattus les plus loin sont
+oubliés (ils repoussent) pour faire place aux nouvelles constructions.
 
 Un vieux code bien connu, entré avant Start, a son petit effet sur la nouvelle
 partie suivante…
@@ -94,7 +96,7 @@ dans la mine.
 
 Effets : coups et blocs cassés, épée, porte qui grince ou claque, bloc posé,
 fabrication (avec une petite fanfare la première fois qu'on fabrique un
-objet), feu de la fournaise, cris des bêtes proches (bêlements, grognements,
+objet), feu de la fournaise, bouchées quand on mange, cris des bêtes proches (bêlements, grognements,
 glapissements) et leurs cris de mort, « tink » quand le coup ne fait rien (bloc
 incassable, outil trop faible). Avec un seul demi-cœur, il clignote et on
 entend battre son cœur.
@@ -145,8 +147,9 @@ manche. Les haches acceptent aussi leur reflet.
 
 `X` = `P` (bois), `R` (pierre) ou `F` (fer).
 
-Usure : bois 32 coups, pierre 64, fer 128. Il faut une pioche pour la pierre
-et la brique, une pioche de pierre pour le minerai de fer.
+Usure : bois 32 coups, pierre 64, fer 128 ; un outil rangé au coffre en
+ressort neuf. Il faut une pioche pour la pierre et la brique, une pioche de
+pierre pour le minerai de fer.
 
 ### Fournaise
 
